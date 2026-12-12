@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alex Rivera — Full-Stack Developer</title>
+  <meta name="description" content="Full-stack developer building fast, accessible interfaces and the systems behind them. Projects, writing, and a year of commits." />
+  <meta name="author" content="Alex Rivera" />
+  <meta name="theme-color" id="meta-theme-color" content="#0b0c0f" />
+  <meta name="color-scheme" content="dark light" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Alex Rivera" />
+  <meta property="og:title" content="Alex Rivera — Full-Stack Developer" />
+  <meta property="og:description" content="Full-stack developer building fast, accessible interfaces and the systems behind them." />
+  <!-- Update these two image URLs to absolute (https://yourdomain/assets/og-image.png) after you deploy. -->
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Alex Rivera — full-stack developer, available for select work" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alex Rivera — Full-Stack Developer" />
+  <meta name="twitter:description" content="Full-stack developer building fast, accessible interfaces and the systems behind them." />
+  <meta name="twitter:image" content="assets/og-image.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.7 12 3l9 7.7" /><path d="M5.5 9.2V20a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V9.2" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2c.6 0 1.2.2 1.6.6L12 7h6.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Z" />
+      </symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m14.5 4.5 5 5L8 21H3v-5L14.5 4.5Z" /><path d="m12.5 6.5 5 5" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7.2" /><path d="m16.5 16.5 4 4" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5Z" />
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 17 17 7M8 7h9v9" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h16M14 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20V4M6 10l6-6 6 6" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v16M6 14l6 6 6-6" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
+        <path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9 2.9-6Z" />
+      </symbol>
+      <symbol id="i-star-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <path d="m12 3.4 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.4l-5.4 2.9 1-6.1L3.2 9.9l6.1-.9L12 3.4Z" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m4.5 12.5 5 5 10-11" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="4" width="19" height="16" rx="2.5" /><path d="m7 9 3 3-3 3M12.5 15H17" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.7.1 3 .7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.9 2H22l-7.2 8.2L23.2 22h-6.6l-5.2-6.8L5.3 22H2.1l7.7-8.8L1 2h6.8l4.7 6.2L18.9 2Zm-1.2 18h1.8L6.4 3.9H4.5L17.7 20Z" />
+      </symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M4.98 3.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM.3 8.2h4.4V24H.3V8.2Zm7.1 0h4.2v2.2h.1c.6-1.1 2-2.3 4.2-2.3 4.5 0 5.3 2.9 5.3 6.7V24h-4.4v-7.9c0-1.9 0-4.3-2.6-4.3s-3 2-3 4.1V24H7.4V8.2Z" />
+      </symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12h3.5l2.5-7 4.5 14 2.5-7H21" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /><path d="m3 17 9 5 9-5" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" /><path d="M3.2 9h17.6M3.2 15h17.6" /><path d="M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" /><path d="M12 7v5.2l3.2 2" />
+      </symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" /><circle cx="12" cy="10" r="2.6" />
+      </symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11 2h2v7h7v2h-7v7h-2v-7H4V9h7V2Z" />
+      </symbol>
+      <symbol id="i-command" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 9V6.5a2.5 2.5 0 1 0-2.5 2.5H9Zm0 0h6m0 0V6.5A2.5 2.5 0 1 1 17.5 9H15Zm0 0v6m0 0h2.5a2.5 2.5 0 1 1-2.5 2.5V15Zm0 0H9m0 0v2.5A2.5 2.5 0 1 1 6.5 15H9Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="page">
+    <header class="site-header" id="site-header">
+      <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Alex Rivera, home">
+          <span class="brand-eye" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28">
+              <g fill="currentColor">
+                <rect x="8" y="7" width="8" height="2" />
+                <rect x="6" y="9" width="12" height="2" />
+                <rect x="4" y="11" width="16" height="2" />
+                <rect x="4" y="13" width="16" height="2" />
+                <rect x="6" y="15" width="12" height="2" />
+                <rect x="8" y="17" width="8" height="2" />
+              </g>
+              <g class="eye-pupil">
+                <rect x="10" y="10" width="4" height="4" fill="var(--bg)" />
+                <rect x="11" y="10" width="1.5" height="1.5" fill="var(--text)" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-name">alex<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link is-active" href="#top" data-nav="top">
+            <svg class="icon" aria-hidden="true"><use href="#i-home" /></svg><span>Home</span>
+          </a>
+          <a class="nav-link" href="#projects" data-nav="projects">
+            <svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg><span>Projects</span>
+          </a>
+          <a class="nav-link" href="#writing" data-nav="writing">
+            <svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg><span>Writing</span>
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="kbd-btn" type="button" data-open-palette aria-label="Search and jump to a section">
+            <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+            <kbd class="kbd" data-cmd-key>⌘</kbd><span class="kbd-plus">+</span><kbd class="kbd">K</kbd>
+          </button>
+          <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false" title="Toggle theme (D)">
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="banner">
+          <video class="banner-img banner-windmill banner-video" data-banner-video poster="assets/banner-windmill.webp" width="1200" height="388" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+            <source src="assets/banner-windmill.mp4" type="video/mp4" />
+          </video>
+          <div class="banner-vignette" aria-hidden="true"></div>
+          <div class="banner-particles" data-particles aria-hidden="true"></div>
+          <p class="status-chip"><span class="status-dot" aria-hidden="true"></span> Available for select work</p>
+          <p class="banner-caption" aria-hidden="true">N 12.97° · E 77.59°</p>
+        </div>
+
+        <div class="profile">
+          <button class="avatar" type="button" data-avatar aria-label="Say hi to Alex" title="Say hi">
+            <span class="avatar-frame">
+              <svg class="avatar-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <defs>
+                  <g id="av-heart-shape">
+                    <rect x="1" y="0" width="1" height="1" />
+                    <rect x="3" y="0" width="1" height="1" />
+                    <rect x="0" y="1" width="5" height="1" />
+                    <rect x="0" y="2" width="5" height="1" />
+                    <rect x="1" y="3" width="3" height="1" />
+                    <rect x="2" y="4" width="1" height="1" />
+                  </g>
+                </defs>
+
+                <rect width="48" height="48" fill="var(--av-bg, #f2ddb2)" />
+                <rect y="41" width="48" height="7" fill="var(--av-bg-2, #e6c88f)" />
+                <g fill="var(--av-star, #c89a55)">
+                  <rect class="av-star s1" x="6" y="6" width="1" height="1" />
+                  <rect class="av-star s2" x="9" y="12" width="1" height="1" />
+                  <rect class="av-star s3" x="42" y="5" width="1" height="1" />
+                  <rect class="av-star s4" x="44" y="12" width="1" height="1" />
+                  <rect class="av-star s5" x="4" y="18" width="1" height="1" />
+                </g>
+
+                <g class="av-char">
+                  <rect x="15" y="36" width="18" height="2" fill="var(--av-hoodie-3, #3d4656)" />
+                  <rect x="17" y="36" width="14" height="1" fill="var(--av-hoodie-2, #2b323e)" />
+                  <rect x="13" y="37" width="22" height="1" fill="var(--av-hoodie-2, #2b323e)" />
+                  <rect x="11" y="38" width="26" height="1" fill="var(--av-hoodie, #333b49)" />
+                  <rect x="9" y="39" width="30" height="1" fill="var(--av-hoodie, #333b49)" />
+                  <rect x="8" y="40" width="32" height="9" fill="var(--av-hoodie, #333b49)" />
+                  <rect x="8" y="40" width="2" height="9" fill="var(--av-hoodie-2, #2b323e)" />
+                  <rect x="38" y="40" width="2" height="9" fill="var(--av-hoodie-2, #2b323e)" />
+                  <rect x="22" y="31" width="4" height="5" fill="#eab98e" />
+                  <rect x="22" y="31" width="4" height="1" fill="#d29c72" />
+                  <rect x="22" y="31" width="1" height="5" fill="#dda87c" />
+                  <rect x="25" y="31" width="1" height="5" fill="#dda87c" />
+                  <rect x="17" y="38" width="1" height="4" fill="var(--accent)" />
+                  <rect x="30" y="38" width="1" height="4" fill="var(--accent)" />
+                  <rect x="17" y="42" width="1" height="1" fill="var(--accent-ink)" opacity=".35" />
+                  <rect x="30" y="42" width="1" height="1" fill="var(--accent-ink)" opacity=".35" />
+                  <rect x="24" y="41" width="1" height="7" fill="var(--av-hoodie-2, #2b323e)" />
+                  <rect x="24" y="42" width="2" height="1" fill="var(--accent)" />
+                  <g fill="var(--accent)">
+                    <rect x="29" y="43" width="1" height="1" />
+                    <rect x="30" y="44" width="1" height="1" />
+                    <rect x="29" y="45" width="1" height="1" />
+                    <rect x="32" y="45" width="2" height="1" />
+                  </g>
+
+                  <g class="av-head">
+                    <rect x="10" y="20" width="2" height="5" fill="#eab98e" />
+                    <rect x="11" y="21" width="1" height="3" fill="#d29c72" />
+                    <rect x="36" y="20" width="2" height="5" fill="#eab98e" />
+                    <rect x="36" y="21" width="1" height="3" fill="#d29c72" />
+
+                    <rect x="13" y="13" width="22" height="1" fill="#f2c9a0" />
+                    <rect x="12" y="14" width="24" height="16" fill="#f2c9a0" />
+                    <rect x="13" y="30" width="22" height="1" fill="#f2c9a0" />
+                    <rect x="12" y="28" width="1" height="2" fill="#dda87c" />
+                    <rect x="35" y="28" width="1" height="2" fill="#dda87c" />
+                    <rect x="20" y="30" width="8" height="1" fill="#e3b48d" opacity=".7" />
+
+                    <rect x="11" y="7" width="26" height="1" fill="var(--av-hair, #2b2523)" />
+                    <rect x="10" y="8" width="28" height="5" fill="var(--av-hair, #2b2523)" />
+                    <rect x="10" y="12" width="2" height="7" fill="var(--av-hair, #2b2523)" />
+                    <rect x="36" y="12" width="2" height="6" fill="var(--av-hair, #2b2523)" />
+                    <rect x="10" y="14" width="12" height="3" fill="var(--av-hair, #2b2523)" />
+                    <rect x="27" y="14" width="11" height="3" fill="var(--av-hair, #2b2523)" />
+                    <rect x="22" y="14" width="2" height="1" fill="var(--av-hair, #2b2523)" />
+                    <rect x="24" y="15" width="1" height="1" fill="var(--av-hair, #2b2523)" />
+                    <rect x="13" y="8" width="8" height="1" fill="var(--av-hair-2, #463a33)" />
+                    <rect x="14" y="9" width="3" height="1" fill="var(--av-hair-2, #463a33)" />
+
+                    <g class="av-tuft">
+                      <rect x="19" y="6" width="7" height="2" fill="var(--av-hair, #2b2523)" />
+                      <rect x="21" y="4" width="5" height="2" fill="var(--av-hair, #2b2523)" />
+                      <rect x="24" y="2" width="3" height="2" fill="var(--av-hair, #2b2523)" />
+                      <rect x="26" y="3" width="1" height="1" fill="var(--av-hair-2, #463a33)" />
+                    </g>
+
+                    <rect class="av-brow" x="14" y="17" width="5" height="1" fill="var(--av-hair, #2b2523)" />
+                    <rect class="av-brow" x="29" y="17" width="5" height="1" fill="var(--av-hair, #2b2523)" />
+
+                    <g fill="#181c23">
+                      <rect x="13" y="19" width="10" height="1" />
+                      <rect x="13" y="25" width="10" height="1" />
+                      <rect x="13" y="20" width="1" height="5" />
+                      <rect x="22" y="20" width="1" height="5" />
+                      <rect x="25" y="19" width="10" height="1" />
+                      <rect x="25" y="25" width="10" height="1" />
+                      <rect x="25" y="20" width="1" height="5" />
+                      <rect x="34" y="20" width="1" height="5" />
+                      <rect x="23" y="21" width="2" height="1" />
+                      <rect x="11" y="21" width="2" height="1" />
+                      <rect x="35" y="21" width="2" height="1" />
+                    </g>
+                    <rect x="14" y="20" width="8" height="5" fill="var(--av-lens, #8fb7bf)" opacity=".22" />
+                    <rect x="26" y="20" width="8" height="5" fill="var(--av-lens, #8fb7bf)" opacity=".22" />
+                    <rect x="15" y="20" width="3" height="1" fill="#f6f2ea" opacity=".35" />
+                    <rect x="27" y="20" width="3" height="1" fill="#f6f2ea" opacity=".35" />
+
+                    <g class="av-eyes">
+                      <rect x="15" y="22" width="5" height="2" fill="#f6f2ea" />
+                      <rect x="27" y="22" width="5" height="2" fill="#f6f2ea" />
+                      <g class="av-pupils" fill="#1b1f27">
+                        <rect x="16" y="22" width="2" height="2" />
+                        <rect x="28" y="22" width="2" height="2" />
+                      </g>
+                    </g>
+                    <rect class="av-lid" x="15" y="22" width="5" height="2" fill="#f2c9a0" />
+                    <rect class="av-lid" x="27" y="22" width="5" height="2" fill="#f2c9a0" />
+
+                    <rect x="24" y="26" width="1" height="2" fill="#dda87c" />
+                    <rect x="21" y="28" width="1" height="1" fill="#b06b50" />
+                    <rect x="22" y="29" width="5" height="1" fill="#b06b50" />
+                    <rect x="27" y="28" width="1" height="1" fill="#b06b50" />
+                    <rect x="22" y="30" width="4" height="1" fill="#e3b48d" opacity=".65" />
+                    <rect x="14" y="26" width="2" height="1" fill="var(--accent)" opacity=".18" />
+                    <rect x="32" y="26" width="2" height="1" fill="var(--accent)" opacity=".18" />
+                  </g>
+
+                  <g class="av-headphones">
+                    <rect x="9" y="6" width="30" height="2" fill="#242a34" />
+                    <rect x="11" y="6" width="20" height="1" fill="#3b4554" />
+                    <rect x="16" y="7" width="16" height="1" fill="var(--accent)" opacity=".55" />
+                    <rect x="8" y="7" width="1" height="2" fill="#242a34" />
+                    <rect x="39" y="7" width="1" height="2" fill="#242a34" />
+                    <rect x="9" y="9" width="1" height="6" fill="#242a34" />
+                    <rect x="38" y="9" width="1" height="6" fill="#242a34" />
+
+                    <rect x="6" y="16" width="5" height="9" fill="var(--accent)" />
+                    <rect x="7" y="15" width="3" height="1" fill="var(--accent)" />
+                    <rect x="7" y="25" width="3" height="1" fill="var(--accent)" />
+                    <rect x="7" y="17" width="1" height="3" fill="#fff" opacity=".25" />
+                    <rect x="10" y="17" width="1" height="7" fill="#1e242e" />
+                    <rect class="av-led" x="7" y="20" width="1" height="2" fill="#ffe9d2" />
+
+                    <rect x="37" y="16" width="5" height="9" fill="var(--accent)" />
+                    <rect x="38" y="15" width="3" height="1" fill="var(--accent)" />
+                    <rect x="38" y="25" width="3" height="1" fill="var(--accent)" />
+                    <rect x="40" y="17" width="1" height="3" fill="#fff" opacity=".25" />
+                    <rect x="37" y="17" width="1" height="7" fill="#1e242e" />
+                    <rect class="av-led" x="40" y="20" width="1" height="2" fill="#ffe9d2" />
+                  </g>
+                </g>
+
+                <g aria-hidden="true">
+                  <g transform="translate(39 8)"><g class="av-heart h1"><use href="#av-heart-shape" fill="var(--accent)" /></g></g>
+                  <g transform="translate(42 17)"><g class="av-heart h2"><use href="#av-heart-shape" fill="var(--accent)" /></g></g>
+                </g>
+              </svg>
+            </span>
+            <span class="avatar-hi" aria-hidden="true">hi!</span>
+          </button>
+          <div class="profile-body">
+            <p class="eyebrow">Full-stack developer</p>
+            <h1 class="name">Alex Rivera</h1>
+            <p class="handle"><a href="https://x.com/alexrivera" target="_blank" rel="noreferrer">@alexrivera</a></p>
+            <p class="bio">I build fast, accessible interfaces and the systems behind them. Currently obsessed with developer tools, realtime data, and shipping small things often.</p>
+            <ul class="socials" aria-label="Social links">
+              <li><a class="social-link" href="https://github.com/alexrivera" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></a></li>
+              <li><a class="social-link" href="https://x.com/alexrivera" target="_blank" rel="noreferrer" aria-label="X / Twitter" title="X / Twitter"><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></a></li>
+              <li><a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg></a></li>
+              <li><a class="social-link" href="mailto:hello@alexrivera.dev" aria-label="Email" title="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></a></li>
+            </ul>
+          </div>
+          <div class="profile-aside">
+            <div class="clock-card">
+              <span class="clock-place"><svg class="icon" aria-hidden="true"><use href="#i-map-pin" /></svg> Bengaluru, IN</span>
+              <strong class="clock-time" data-clock>--:--</strong>
+              <span class="clock-zone">IST · local time</span>
+            </div>
+            <a class="btn btn-primary" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats" aria-label="Quick facts">
+        <div class="stat">
+          <span class="stat-num"><span data-count="4" data-suffix="+">4+</span></span>
+          <span class="stat-label">Years shipping</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num"><span data-count="23">23</span></span>
+          <span class="stat-label">Projects shipped</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num"><span data-count="1.8" data-suffix="k">1.8k</span></span>
+          <span class="stat-label">GitHub stars</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num"><span data-count="99">99</span></span>
+          <span class="stat-label">Lighthouse score</span>
+        </div>
+      </div>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="section-index">01</span>
+            <h2 class="section-title" id="experience-title">Experience</h2>
+          </div>
+          <a class="section-link" href="#" data-demo>Résumé <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <h3 class="timeline-role">Senior Frontend Engineer</h3>
+                <span class="timeline-date">2024 — Present</span>
+              </div>
+              <p class="timeline-company">Lumina Labs · Remote</p>
+              <p class="timeline-desc">Leading the design system and performance work for a realtime analytics product used by 40k teams. Cut time-to-interactive by 41% in two quarters.</p>
+              <ul class="tags">
+                <li>TypeScript</li><li>React</li><li>Design systems</li><li>Performance</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <h3 class="timeline-role">Product Engineer</h3>
+                <span class="timeline-date">2022 — 2024</span>
+              </div>
+              <p class="timeline-company">Northwind Studio · Bengaluru</p>
+              <p class="timeline-desc">Shipped billing, onboarding, and a shared component library across six products. Went from first commit to production in under a week, repeatedly.</p>
+              <ul class="tags">
+                <li>Next.js</li><li>Node.js</li><li>Postgres</li><li>Stripe</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <h3 class="timeline-role">Frontend Intern</h3>
+                <span class="timeline-date">2021 — 2022</span>
+              </div>
+              <p class="timeline-company">Pixelfarm · Remote</p>
+              <p class="timeline-desc">Built marketing sites, animation experiments, and the occasional 3am deploy. Learned to ship small, review kindly, and ask better questions.</p>
+              <ul class="tags">
+                <li>JavaScript</li><li>CSS</li><li>Figma</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="github" aria-labelledby="github-title">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="section-index">02</span>
+            <h2 class="section-title" id="github-title">GitHub</h2>
+          </div>
+          <a class="section-link" href="https://github.com/alexrivera" target="_blank" rel="noreferrer">@alexrivera <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+        </div>
+
+        <div class="card github-card" data-reveal>
+          <div class="github-head">
+            <div class="github-stats">
+              <div class="gstat">
+                <strong data-gh-total>—</strong>
+                <span>contributions</span>
+              </div>
+              <div class="gstat">
+                <strong data-gh-streak>—</strong>
+                <span>day streak</span>
+              </div>
+            </div>
+            <p class="github-note">A year of commits, served hot.</p>
+          </div>
+
+          <div class="heat-scroll">
+            <div class="heat-inner">
+              <div class="heat-months" data-heat-months aria-hidden="true"></div>
+              <div class="heat-body">
+                <div class="heat-days" aria-hidden="true">
+                  <span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span>
+                </div>
+                <div class="heat-grid" data-heat-grid role="img" aria-label="GitHub contribution graph"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="heat-footer">
+            <span class="heat-note">Last 53 weeks · one square per day</span>
+            <div class="heat-legend" aria-hidden="true">
+              <span>Less</span>
+              <i class="heat-swatch" data-level="0"></i>
+              <i class="heat-swatch" data-level="1"></i>
+              <i class="heat-swatch" data-level="2"></i>
+              <i class="heat-swatch" data-level="3"></i>
+              <i class="heat-swatch" data-level="4"></i>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="section-index">03</span>
+            <h2 class="section-title" id="projects-title">Projects</h2>
+          </div>
+          <a class="section-link" href="https://github.com/alexrivera" target="_blank" rel="noreferrer">All projects <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+        </div>
+
+        <div class="projects">
+          <article class="project" style="--pc: #eb5a35">
+            <div class="project-top">
+              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-activity" /></svg></span>
+            </div>
+            <h3 class="project-title"><a href="https://github.com/alexrivera/pulse" target="_blank" rel="noreferrer">Pulse</a></h3>
+            <p class="project-desc">Realtime analytics for small teams. Live dashboards, 20ms queries, and zero dashboards that lie to you.</p>
+            <div class="project-meta">
+              <span class="project-lang"><span class="lang-dot" aria-hidden="true"></span>TypeScript</span>
+              <span class="project-stars"><svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>1.2k</span>
+              <a class="project-source" href="https://github.com/alexrivera/pulse" target="_blank" rel="noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+            </div>
+          </article>
+
+          <article class="project" style="--pc: #7fb069">
+            <div class="project-top">
+              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal" /></svg></span>
+            </div>
+            <h3 class="project-title"><a href="https://github.com/alexrivera/forge" target="_blank" rel="noreferrer">Forge</a></h3>
+            <p class="project-desc">A local-first task runner that keeps your context between terminals. No daemon, no cloud, no ceremony.</p>
+            <div class="project-meta">
+              <span class="project-lang"><span class="lang-dot" aria-hidden="true"></span>Go</span>
+              <span class="project-stars"><svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>860</span>
+              <a class="project-source" href="https://github.com/alexrivera/forge" target="_blank" rel="noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+            </div>
+          </article>
+
+          <article class="project" style="--pc: #f4b442">
+            <div class="project-top">
+              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg></span>
+            </div>
+            <h3 class="project-title"><a href="https://github.com/alexrivera/drift" target="_blank" rel="noreferrer">Drift</a></h3>
+            <p class="project-desc">A tiny static blog engine with zero client-side JavaScript. Markdown in, a very fast website out.</p>
+            <div class="project-meta">
+              <span class="project-lang"><span class="lang-dot" aria-hidden="true"></span>Rust</span>
+              <span class="project-stars"><svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>540</span>
+              <a class="project-source" href="https://github.com/alexrivera/drift" target="_blank" rel="noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+            </div>
+          </article>
+
+          <article class="project" style="--pc: #a583e0">
+            <div class="project-top">
+              <span class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg></span>
+            </div>
+            <h3 class="project-title"><a href="https://github.com/alexrivera/orbit" target="_blank" rel="noreferrer">Orbit</a></h3>
+            <p class="project-desc">A WebGL solar system you can poke at, built in an afternoon. Still the most fun I've had with shaders.</p>
+            <div class="project-meta">
+              <span class="project-lang"><span class="lang-dot" aria-hidden="true"></span>JavaScript</span>
+              <span class="project-stars"><svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>310</span>
+              <a class="project-source" href="https://github.com/alexrivera/orbit" target="_blank" rel="noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="writing" aria-labelledby="writing-title">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="section-index">04</span>
+            <h2 class="section-title" id="writing-title">Writing</h2>
+          </div>
+          <a class="section-link" href="#" data-demo>All posts <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+        </div>
+
+        <div class="post-list">
+          <a class="post" href="#" data-demo>
+            <span class="post-date">Feb 2026</span>
+            <span class="post-main">
+              <span class="post-title">Designing a pixel-perfect design system</span>
+              <span class="post-sub">Tokens, primitives, and the boring parts that make UI feel alive.</span>
+            </span>
+            <span class="post-read">8 min <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
+          </a>
+          <a class="post" href="#" data-demo>
+            <span class="post-date">Nov 2025</span>
+            <span class="post-main">
+              <span class="post-title">Shipping fast without breaking production</span>
+              <span class="post-sub">Small batches, honest dashboards, and a rollback button you trust.</span>
+            </span>
+            <span class="post-read">6 min <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
+          </a>
+          <a class="post" href="#" data-demo>
+            <span class="post-date">Aug 2025</span>
+            <span class="post-main">
+              <span class="post-title">A tiny state machine for UI flows</span>
+              <span class="post-sub">When useState stops being enough — but a full library is too much.</span>
+            </span>
+            <span class="post-read">5 min <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
+          </a>
+          <a class="post" href="#" data-demo>
+            <span class="post-date">May 2025</span>
+            <span class="post-main">
+              <span class="post-title">What I learned rewriting our dashboard</span>
+              <span class="post-sub">A postmortem, a performance budget, and one very large bonfire.</span>
+            </span>
+            <span class="post-read">4 min <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" id="explore" aria-labelledby="explore-title">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="section-index">05</span>
+            <h2 class="section-title" id="explore-title">More to explore</h2>
+          </div>
+          <span class="section-meta">06 entries</span>
+        </div>
+
+        <div class="explore">
+          <a class="explore-row" href="#" data-demo>
+            <span class="explore-num">01</span>
+            <span class="explore-main">
+              <span class="explore-title">Arcade <span class="pill pill-soon">soon</span></span>
+              <span class="explore-desc">A tiny pixel game. Dodge rocks, chase a high score.</span>
+            </span>
+            <span class="explore-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></span>
+          </a>
+          <a class="explore-row" href="#experience">
+            <span class="explore-num">02</span>
+            <span class="explore-main">
+              <span class="explore-title">Career</span>
+              <span class="explore-desc">The roles, teams, and systems behind the résumé.</span>
+            </span>
+            <span class="explore-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
+          </a>
+          <a class="explore-row" href="#projects">
+            <span class="explore-num">03</span>
+            <span class="explore-main">
+              <span class="explore-title">Archive</span>
+              <span class="explore-desc">Full-stack apps, experiments, and the things that actually shipped.</span>
+            </span>
+            <span class="explore-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
+          </a>
+          <a class="explore-row" href="#writing">
+            <span class="explore-num">04</span>
+            <span class="explore-main">
+              <span class="explore-title">Journal</span>
+              <span class="explore-desc">Notes on frontend, systems, and building things in public.</span>
+            </span>
+            <span class="explore-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
+          </a>
+          <a class="explore-row" href="#github">
+            <span class="explore-num">05</span>
+            <span class="explore-main">
+              <span class="explore-title">Activity</span>
+              <span class="explore-desc">A year of commits, rendered one square at a time.</span>
+            </span>
+            <span class="explore-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></span>
+          </a>
+          <a class="explore-row" href="#contact">
+            <span class="explore-num">06</span>
+            <span class="explore-main">
+              <span class="explore-title">Contact <span class="pill pill-open">open</span></span>
+              <span class="explore-desc">Say hello — my inbox is always open.</span>
+            </span>
+            <span class="explore-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-card" data-reveal>
+          <svg class="contact-spark" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="currentColor" d="M20 0h8v16h16v8H28v16h-8V24H4v-8h16V0Z" />
+          </svg>
+          <div class="contact-copy">
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-sparkle" /></svg> Let's build something</p>
+            <h2 class="contact-title" id="contact-title">Have a project in mind?</h2>
+            <p class="contact-text">I'm open to freelance work and interesting full-time roles. Email is the fastest way to reach me — I usually reply within a day.</p>
+            <div class="email-row">
+              <a class="email" href="mailto:hello@alexrivera.dev">hello@alexrivera.dev</a>
+              <button class="copy-btn" type="button" data-copy="hello@alexrivera.dev" aria-label="Copy email address">
+                <svg class="icon copy-icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <a class="btn btn-primary contact-btn" href="mailto:hello@alexrivera.dev">Start a conversation <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="pixel-rule" aria-hidden="true"></div>
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="Alex Rivera, home">
+              <span class="brand-eye" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                  <g fill="currentColor">
+                    <rect x="8" y="7" width="8" height="2" /><rect x="6" y="9" width="12" height="2" />
+                    <rect x="4" y="11" width="16" height="2" /><rect x="4" y="13" width="16" height="2" />
+                    <rect x="6" y="15" width="12" height="2" /><rect x="8" y="17" width="8" height="2" />
+                  </g>
+                  <g class="eye-pupil">
+                    <rect x="10" y="10" width="4" height="4" fill="var(--bg)" />
+                    <rect x="11" y="10" width="1.5" height="1.5" fill="var(--text)" />
+                  </g>
+                </svg>
+              </span>
+              <span class="brand-name">alex<span class="brand-dot">.</span></span>
+            </a>
+            <p>Full-stack developer building calm, fast software with a soft spot for pixel art.</p>
+          </div>
+
+          <nav class="footer-col" aria-label="Footer navigation">
+            <h3>Navigate</h3>
+            <ul>
+              <li><a href="#top">Home</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#writing">Writing</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <ul>
+              <li><a href="https://github.com/alexrivera" target="_blank" rel="noreferrer">GitHub</a></li>
+              <li><a href="https://x.com/alexrivera" target="_blank" rel="noreferrer">X / Twitter</a></li>
+              <li><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+              <li><a href="mailto:hello@alexrivera.dev">Email</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Say hi</h3>
+            <ul>
+              <li><a href="#" data-demo>Résumé</a></li>
+              <li><a href="#" data-demo>Uses / setup</a></li>
+              <li><button class="footer-cmd" type="button" data-open-palette>Quick jump <kbd class="kbd" data-cmd-key>⌘</kbd><span class="kbd-plus">+</span><kbd class="kbd">K</kbd></button></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="footer-wordmark" aria-hidden="true">ALEX RIVERA</p>
+
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> Alex Rivera. Built from scratch.</span>
+          <span class="footer-hint">Press <kbd class="kbd">D</kbd> to flip the theme</span>
+          <a class="back-to-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- command palette -->
+  <div class="palette-backdrop" id="palette" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <h2 id="palette-title" class="sr-only">Quick navigation</h2>
+      <div class="palette-search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+        <input id="palette-input" type="text" placeholder="Jump to a section or link…" autocomplete="off" spellcheck="false" aria-label="Search sections and links" />
+        <kbd class="kbd">Esc</kbd>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox" aria-label="Results"></ul>
+      <div class="palette-footer">
+        <span>↑↓ navigate</span><span>↵ open</span><span>esc close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
