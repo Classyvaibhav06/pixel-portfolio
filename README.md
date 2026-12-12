@@ -37,7 +37,7 @@ portfolio/
 ## Features
 
 - **Pixel art, not stock photos.** The banner uses a supplied pixel windmill scene, looping as a 15 fps MP4 (~540 KB) with a 75 KB WebP poster; the sails turn and the wind moves. Dark mode gets a dusk color grade. With `prefers-reduced-motion` the loop stays on the still frame. The portrait is an inline pixel-art SVG in the hero: it blinks, glances around, follows your pointer with its eyes, breathes, and reacts to a click (hearts + "hi!"). The favicon is generated.
-- **Dark / light theme.** Follows the system by default, persists to `localStorage`, toggles with the button or the `D` key.
+- **Dark / light theme.** Follows the system by default, persists to `localStorage`, toggles with the button or the `D` key. The switch blooms the new theme out from the toggle as a soft-edged circle, while the sun/moon icon rotates into place and a warm halo lands; browsers without view transitions get a smooth color crossfade instead.
 - **Command palette.** `⌘K` / `Ctrl+K` searches sections and links, with arrow-key navigation. `Esc` closes it.
 - **Contribution heatmap.** Generated from a seeded PRNG so it looks organic, with hover tooltips, month labels, a totals count, and a current streak.
 - **Live local time** for Bengaluru (edit the `Intl` time zone in `main.js`).

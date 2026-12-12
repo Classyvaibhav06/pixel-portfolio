@@ -61,24 +61,26 @@
     }
 
     const point = origin || toggleCenter();
-    const radius =
-      Math.hypot(
-        Math.max(point.x, window.innerWidth - point.x),
-        Math.max(point.y, window.innerHeight - point.y)
-      ) + 110;
+    const maxDistance = Math.hypot(
+      Math.max(point.x, window.innerWidth - point.x),
+      Math.max(point.y, window.innerHeight - point.y)
+    );
+    // The mask's solid area ends at 90% of its radius, so size for that edge
+    // to clear the farthest corner and leave a soft feathered rim.
+    const radius = maxDistance / 0.9 + 80;
 
-    root.style.setProperty("--vt-x", `${Math.round(point.x)}px`);
-    root.style.setProperty("--vt-y", `${Math.round(point.y)}px`);
-    root.style.setProperty("--vt-full", `${Math.ceil(radius)}px`);
+    root.style.setProperty("--vt-dx", `${Math.round(point.x - window.innerWidth / 2)}px`);
+    root.style.setProperty("--vt-dy", `${Math.round(point.y - window.innerHeight / 2)}px`);
+    root.style.setProperty("--vt-size", `${Math.ceil(radius * 2)}px`);
     root.classList.add("is-vt");
 
     const seq = ++themeSeq;
     const done = () => {
       if (seq !== themeSeq) return;
       root.classList.remove("is-vt");
-      root.style.removeProperty("--vt-x");
-      root.style.removeProperty("--vt-y");
-      root.style.removeProperty("--vt-full");
+      root.style.removeProperty("--vt-dx");
+      root.style.removeProperty("--vt-dy");
+      root.style.removeProperty("--vt-size");
       pulseToggle();
     };
 
@@ -807,7 +809,10 @@
     }
     if (item.action === "toggle-theme") {
       const next = root.dataset.theme === "light" ? "dark" : "light";
-      toggleTheme({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
+      // Let the palette finish closing so the bloom isn't queued behind it.
+      window.setTimeout(() => {
+        toggleTheme({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
+      }, 200);
       toast(`${next === "light" ? "Light" : "Dark"} mode on`);
       return;
     }
