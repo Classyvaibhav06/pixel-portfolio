@@ -21,7 +21,7 @@
       themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
       themeToggle.setAttribute("aria-pressed", String(theme === "light"));
     }
-    if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0b0c0f" : "#f2eee4");
+    if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0b1014" : "#f1f7f8");
   }
 
   function setTheme(theme) {
@@ -106,9 +106,17 @@
      ------------------------------------------------------------------------ */
 
   const bannerVideo = $("[data-banner-video]");
+  const bannerToggle = $("[data-banner-toggle]");
 
   if (bannerVideo) {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const syncBannerLabel = () => {
+      if (!bannerToggle) return;
+      const paused = bannerVideo.paused;
+      bannerToggle.textContent = paused ? "Play loop" : "Pause loop";
+      bannerToggle.setAttribute("aria-pressed", String(paused));
+    };
 
     const syncBannerMotion = () => {
       if (motionQuery.matches) {
@@ -117,10 +125,45 @@
         const attempt = bannerVideo.play();
         if (attempt) attempt.catch(() => {});
       }
+      syncBannerLabel();
     };
 
+    if (bannerToggle) {
+      bannerToggle.addEventListener("click", () => {
+        if (bannerVideo.paused) {
+          const attempt = bannerVideo.play();
+          if (attempt) attempt.catch(() => {});
+        } else {
+          bannerVideo.pause();
+        }
+        syncBannerLabel();
+      });
+    }
+
+    bannerVideo.addEventListener("play", syncBannerLabel);
+    bannerVideo.addEventListener("pause", syncBannerLabel);
+
     if (!reduced) syncBannerMotion();
+    syncBannerLabel();
     if (motionQuery.addEventListener) motionQuery.addEventListener("change", syncBannerMotion);
+  }
+
+  const plateSize = $("[data-plate-size]");
+  const plateFrame = $(".plate-frame");
+
+  if (bannerVideo && plateSize) {
+    const measured = plateFrame || bannerVideo;
+    const syncPlateSize = () => {
+      const rect = measured.getBoundingClientRect();
+      plateSize.textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
+    };
+
+    syncPlateSize();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(syncPlateSize).observe(measured);
+    } else {
+      window.addEventListener("resize", syncPlateSize);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -177,7 +220,7 @@
     });
 
     avatar.addEventListener("click", () => {
-      toast("Hey — good to see you.");
+      toast("Hey, good to see you.");
       avatar.classList.remove("is-hi");
       void avatar.offsetWidth;
       avatar.classList.add("is-hi");
@@ -233,7 +276,7 @@
   function copyEmail() {
     const email = "hello@alexrivera.dev";
     copyText(email).then((ok) => {
-      toast(ok ? "Email copied — talk soon." : `Copy failed — the address is ${email}`);
+      toast(ok ? "Email copied. Talk soon." : `Copy failed. The address is ${email}`);
       if (!ok) return;
       $$("[data-copy]").forEach((btn) => {
         const label = $(".copy-label", btn);
@@ -265,7 +308,7 @@
     const demo = event.target.closest("[data-demo]");
     if (!demo) return;
     event.preventDefault();
-    toast("Demo link — swap in your own URL inside index.html.");
+    toast("Demo link. Swap in your own URL inside index.html.");
   });
 
   /* ------------------------------------------------------------------------
@@ -357,18 +400,27 @@
   const sections = $$("#top, #experience, #github, #projects, #writing, #explore, #contact");
 
   const navForSection = (id) => {
-    if (id === "projects") return "projects";
+    if (id === "experience") return "experience";
+    if (id === "projects" || id === "github" || id === "explore") return "projects";
     if (id === "writing") return "writing";
+    if (id === "contact") return "contact";
     return "top";
+  };
+
+  const setActiveNav = (active) => {
+    navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.nav === active));
   };
 
   if ("IntersectionObserver" in window && sections.length) {
     const spy = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 24) {
+          setActiveNav("top");
+          return;
+        }
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const active = navForSection(entry.target.id);
-          navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.nav === active));
+          setActiveNav(navForSection(entry.target.id));
         });
       },
       { rootMargin: "-32% 0px -60% 0px", threshold: 0 }
@@ -542,8 +594,6 @@
 
   if (heatGrid) {
     const WEEK_COUNT = 53;
-    const CELL = 9;
-    const GAP = 2;
     const rand = mulberry32(20260214);
     const now = new Date();
     now.setHours(12, 0, 0, 0);
@@ -654,13 +704,32 @@
         if (firstDay.getDate() <= 7 && month !== lastMonth) {
           const label = document.createElement("span");
           label.textContent = firstDay.toLocaleDateString("en-US", { month: "short" });
-          label.style.left = `${week * (CELL + GAP)}px`;
+          label.dataset.week = String(week);
           monthFragment.appendChild(label);
           lastMonth = month;
         }
       }
 
       heatMonths.appendChild(monthFragment);
+
+      // The calendar columns stretch to the sheet's measure, so month
+      // labels are placed from the rendered cell width rather than a constant.
+      const placeMonths = () => {
+        const firstCell = heatGrid.querySelector(".heat-cell");
+        if (!firstCell) return;
+        const cellWidth = firstCell.getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(heatGrid).columnGap) || 0;
+        heatMonths.querySelectorAll("[data-week]").forEach((label) => {
+          label.style.left = `${Number(label.dataset.week) * (cellWidth + gap)}px`;
+        });
+      };
+
+      placeMonths();
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(placeMonths).observe(heatGrid);
+      } else {
+        window.addEventListener("resize", placeMonths);
+      }
     }
   }
 
