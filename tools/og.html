@@ -2,125 +2,124 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="description" content="Alex Rivera, full-stack developer in Bengaluru, builds fast, accessible interfaces and the systems behind them." />
-  <title>OG card, Alex Rivera</title>
+  <title>OG card — Alex Rivera</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Hedvig+Letters+Serif:opsz@12..24&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
   <style>
-    /* Hallmark · shape: Manifesto · genre: editorial · theme: Studio · social card for the measured portfolio */
-    :root {
-      --font-og-display: "Hedvig Letters Serif", Georgia, serif;
-      --font-og-body: "Geist", ui-sans-serif, system-ui, sans-serif;
-      --color-og-paper: #eef6f7;
-      --color-og-ink: #101a24;
-      --color-og-ink-2: #3d4c58;
-      --color-og-muted: #55646e;
-      --color-og-accent: #d9662f;
-      --color-og-rule: rgba(16, 26, 36, .22);
-      --color-og-rule-strong: rgba(16, 26, 36, .32);
-      --color-og-dot: rgba(16, 26, 36, .13);
-      --color-og-plate: #d7e5e6;
-      --color-og-shadow: rgba(16, 26, 36, .45);
-    }
     * { box-sizing: border-box; margin: 0; }
-    html, body { width: 1200px; height: 630px; overflow: clip; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
     body {
       position: relative;
-      background: var(--color-og-paper);
-      color: var(--color-og-ink);
-      font-family: var(--font-og-body);
-      padding: 56px 64px 48px;
+      background: #0b0c0f;
+      color: #e8e6df;
+      font-family: "Inter", system-ui, sans-serif;
     }
     .grid {
       position: absolute; inset: 0;
-      background-image: radial-gradient(circle at 1px 1px, var(--color-og-dot) 1px, transparent 0);
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 0);
       background-size: 24px 24px;
-      opacity: .55;
     }
-    .top {
-      position: relative; display: flex; align-items: baseline;
-      padding-bottom: 16px; border-bottom: 1px solid var(--color-og-rule);
+    .glow {
+      position: absolute; width: 900px; height: 600px; right: -260px; top: -260px;
+      background: radial-gradient(circle, rgba(235,90,53,.22), transparent 65%);
+      filter: blur(10px);
     }
-    .brand { font-family: var(--font-og-display); font-size: 26px; letter-spacing: -.01em; }
-    .brand span { color: var(--color-og-accent); }
-    .status { margin-left: auto; font-size: 16px; color: var(--color-og-ink-2); }
-    .status b { font-weight: 500; color: var(--color-og-ink); }
-    .hero { position: relative; display: flex; gap: 48px; margin-top: 48px; }
-    .lede { width: 600px; flex: none; }
+    .banner {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 258px;
+      background: url("../assets/banner-windmill.webp") center 58% / cover no-repeat;
+      filter: brightness(.55) saturate(.68) hue-rotate(-14deg) contrast(1.06);
+    }
+    .banner::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, #0b0c0f 0%, rgba(11,12,15,.74) 20%, rgba(11,12,15,.18) 60%, rgba(11,12,15,.42) 100%);
+    }
+    .content { position: absolute; inset: 0; padding: 54px 64px; display: flex; flex-direction: column; }
+    .top { display: flex; align-items: center; gap: 12px; }
+    .eye { color: #eb5a35; }
+    .brand { font-family: "Pixelify Sans"; font-size: 34px; letter-spacing: .02em; }
+    .brand span { color: #eb5a35; }
+    .status {
+      margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 13px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px;
+      background: rgba(8,10,14,.55); font-family: "JetBrains Mono"; font-size: 12px;
+      text-transform: uppercase; letter-spacing: .12em; color: #f4f1e8;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #7ee787; box-shadow: 0 0 10px #7ee787; }
+    .eyebrow {
+      margin-top: 60px; color: #eb5a35; font-family: "JetBrains Mono"; font-size: 14px;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
     h1 {
-      margin-top: 16px; font-family: var(--font-og-display); font-weight: 400;
-      font-size: 56px; line-height: 1.12; letter-spacing: -.022em; text-wrap: balance;
+      margin-top: 10px; font-family: "Pixelify Sans"; font-weight: 600;
+      font-size: 104px; line-height: .92; letter-spacing: .025em; text-transform: uppercase;
+      text-shadow: 4px 4px 0 rgba(235,90,53,.22);
     }
-    .kicker { margin-top: 24px; max-width: 540px; font-size: 20px; line-height: 1.5; color: var(--color-og-muted); }
-    .foot {
-      position: absolute; left: 64px; right: 64px; bottom: 40px;
-      display: flex; align-items: baseline; gap: 24px;
-      padding-top: 16px; border-top: 1px solid var(--color-og-rule);
-      font-size: 16px; color: var(--color-og-muted);
+    .tagline { margin-top: 18px; max-width: 620px; color: #b9bfc9; font-size: 21px; line-height: 1.45; }
+    .meta {
+      margin-top: auto; display: flex; align-items: center; gap: 22px;
+      padding-bottom: 6px; font-family: "JetBrains Mono"; font-size: 13px; color: #e8e6df;
     }
-    .foot .sep { width: 16px; height: 1px; background: var(--color-og-rule-strong); align-self: center; }
-    .foot .last { margin-left: auto; }
-
-    .plate { position: relative; flex: 1; margin-top: 2px; }
-    .dim {
-      display: flex; align-items: center; gap: 12px;
-      padding-bottom: 8px; color: var(--color-og-accent); font-size: 12px; letter-spacing: .02em;
+    .meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .meta .sep { color: #5a6472; }
+    .meta svg { color: #9aa1ad; }
+    .card {
+      position: absolute; right: 64px; top: 176px; width: 296px;
+      border: 1px solid rgba(255,255,255,.12); border-radius: 14px;
+      background: rgba(17,19,24,.78); padding: 18px 20px;
+      font-family: "JetBrains Mono"; box-shadow: 0 30px 60px -30px #000;
     }
-    .dim .line { position: relative; flex: 1; height: 1px; background: currentColor; }
-    .dim .line::before, .dim .line::after {
-      content: ""; position: absolute; top: -4px; width: 1px; height: 8px; background: currentColor;
+    .card-label { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #7a8391; }
+    .card-time { font-family: "Pixelify Sans"; font-size: 38px; letter-spacing: .05em; margin-top: 2px; }
+    .card-sub { font-size: 11px; color: #9aa1ad; margin-top: 2px; }
+    .stack { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+    .stack i {
+      font-style: normal; font-size: 10px; color: #c9cfd8;
+      border: 1px solid rgba(255,255,255,.13); border-radius: 5px; padding: 2px 6px;
     }
-    .dim .line::before { left: 0; }
-    .dim .line::after { right: 0; }
-    .frame {
-      position: relative; height: 240px; background: var(--color-og-plate);
-      box-shadow: 0 16px 28px -18px var(--color-og-shadow);
-    }
-    .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block; }
-    .frame::before, .frame::after,
-    .frame .cm::before, .frame .cm::after {
-      content: ""; position: absolute; width: 12px; height: 12px; z-index: 2;
-    }
-    .frame::before { left: -1px; top: -1px; border-left: 1px solid var(--color-og-ink); border-top: 1px solid var(--color-og-ink); }
-    .frame::after { right: -1px; top: -1px; border-right: 1px solid var(--color-og-ink); border-top: 1px solid var(--color-og-ink); }
-    .frame .cm::before { left: -1px; bottom: -1px; border-left: 1px solid var(--color-og-ink); border-bottom: 1px solid var(--color-og-ink); }
-    .frame .cm::after { right: -1px; bottom: -1px; border-right: 1px solid var(--color-og-ink); border-bottom: 1px solid var(--color-og-ink); }
-    .caption { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--color-og-muted); }
-    .caption b { font-weight: 400; color: var(--color-og-ink); }
   </style>
 </head>
 <body>
   <div class="grid"></div>
+  <div class="glow"></div>
+  <div class="banner"></div>
 
-  <div class="top">
-    <div class="brand">alex<span>.</span></div>
-    <div class="status"><b>Available</b> for select work</div>
-  </div>
-
-  <div class="hero">
-    <div class="lede">
-      <h1>Fast interfaces, and the systems behind them.</h1>
-      <p class="kicker">Full-stack developer in Bengaluru. Open to freelance and full-time roles.</p>
+  <div class="content">
+    <div class="top">
+      <svg class="eye" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+        <g fill="currentColor">
+          <rect x="8" y="7" width="8" height="2" /><rect x="6" y="9" width="12" height="2" />
+          <rect x="4" y="11" width="16" height="2" /><rect x="4" y="13" width="16" height="2" />
+          <rect x="6" y="15" width="12" height="2" /><rect x="8" y="17" width="8" height="2" />
+        </g>
+        <rect x="10" y="10" width="4" height="4" fill="#0b0c0f" />
+        <rect x="11" y="10" width="1.5" height="1.5" fill="#e8e6df" />
+      </svg>
+      <div class="brand">alex<span>.</span></div>
+      <div class="status"><span class="dot"></span> Available for select work</div>
     </div>
 
-    <div class="plate">
-      <div class="dim"><span class="line"></span><span>plate 1a, 960 × 540 source</span></div>
-      <div class="frame">
-        <span class="cm"></span>
-        <img src="../assets/banner-windmill.webp" alt="Pixel-art windmill at dusk, rendered as a proof plate" />
-      </div>
-      <div class="caption"><b>Fig. 1</b><span>a small, steady machine</span></div>
+    <div class="eyebrow">Full-stack developer</div>
+    <h1>Alex<br />Rivera</h1>
+    <p class="tagline">I build fast, accessible interfaces — and the systems behind them.</p>
+
+    <div class="meta">
+      <span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.7.1 3 .7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.2c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z" /></svg>
+        @alexrivera
+      </span>
+      <span class="sep">/</span>
+      <span>alexrivera.dev</span>
+      <span class="sep">/</span>
+      <span>bengaluru, in</span>
     </div>
   </div>
 
-  <div class="foot">
-    <span>@alexrivera</span>
-    <span class="sep"></span>
-    <span>alexrivera.dev</span>
-    <span class="sep"></span>
-    <span>TypeScript, React, Postgres</span>
-    <span class="last">Bengaluru, IN</span>
+  <div class="card">
+    <div class="card-label">Full-stack · available</div>
+    <div class="card-time">09:41</div>
+    <div class="card-sub">IST · local time</div>
+    <div class="stack"><i>TypeScript</i><i>Go</i><i>React</i><i>Postgres</i></div>
   </div>
 </body>
 </html>
